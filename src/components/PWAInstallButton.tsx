@@ -40,7 +40,7 @@ export const PWAInstallButton: React.FC<Props> = ({ compact = false }) => {
         </button>
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
-            <div className="w-full max-w-sm rounded-lg bg-[#101725] border border-slate-700 p-5 text-slate-200">
+            <div className="w-full max-w-sm rounded-lg bg-[#141414] border border-slate-700 p-5 text-slate-200">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-base font-semibold text-white">Install QuantaLab Offline</h3>
                 <button

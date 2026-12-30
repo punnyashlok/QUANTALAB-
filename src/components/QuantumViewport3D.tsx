@@ -170,20 +170,8 @@ const BACKDROP_VERTEX_SHADER = `
 `;
 
 const BACKDROP_FRAGMENT_SHADER = `
-  varying vec3 vWorldPos;
   void main() {
-    vec3 dir = normalize(vWorldPos);
-    float y = dir.y * 0.5 + 0.5;
-    vec3 zenith = vec3(0.008, 0.014, 0.032);
-    vec3 horizon = vec3(0.022, 0.052, 0.098);
-    vec3 nadir = vec3(0.006, 0.010, 0.022);
-    vec3 col = y > 0.45
-      ? mix(horizon, zenith, smoothstep(0.45, 0.92, y))
-      : mix(nadir, horizon, smoothstep(0.05, 0.45, y));
-    // Subtle cyan optical glow near center horizon
-    float halo = exp(-pow(abs(dir.y - 0.04) * 3.8, 2.0)) * 0.035;
-    col += vec3(0.08, 0.42, 0.62) * halo;
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
   }
 `;
 
@@ -241,10 +229,10 @@ function createMinimalStageTexture(): THREE.CanvasTexture {
 
   const c = size / 2;
   const grad = ctx.createRadialGradient(c, c, 8, c, c, c);
-  grad.addColorStop(0, 'rgba(34, 211, 238, 0.16)');
-  grad.addColorStop(0.28, 'rgba(56, 189, 248, 0.06)');
-  grad.addColorStop(0.68, 'rgba(15, 23, 42, 0.03)');
-  grad.addColorStop(1, 'rgba(3, 5, 9, 0)');
+  grad.addColorStop(0, 'rgba(34, 211, 238, 0.14)');
+  grad.addColorStop(0.28, 'rgba(56, 189, 248, 0.04)');
+  grad.addColorStop(0.68, 'rgba(0, 0, 0, 0)');
+  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -434,8 +422,8 @@ export const QuantumViewport3D: React.FC<QuantumViewport3DProps> = (props) => {
     renderer.domElement.addEventListener('webglcontextrestored', onRestored);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#030509');
-    scene.fog = new THREE.FogExp2('#030509', 0.028);
+    scene.background = new THREE.Color('#000000');
+    scene.fog = new THREE.FogExp2('#000000', 0.024);
     sceneRef.current = scene;
     rendererRef.current = renderer;
 
@@ -489,7 +477,7 @@ export const QuantumViewport3D: React.FC<QuantumViewport3DProps> = (props) => {
     }
 
     // Cinematic 4-point laboratory lighting rig
-    const hemi = new THREE.HemisphereLight('#B8DCFF', '#080E1C', 0.85);
+    const hemi = new THREE.HemisphereLight('#E2E8F0', '#0A0A0A', 0.85);
     scene.add(hemi);
 
     const keyLight = new THREE.DirectionalLight('#FFF5E8', 2.8);
@@ -1435,7 +1423,7 @@ export const QuantumViewport3D: React.FC<QuantumViewport3DProps> = (props) => {
   }, [webglFallback, props.molecule]);
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#030509] select-none">
+    <div className="relative w-full h-full overflow-hidden bg-black select-none">
       <div
         ref={mountRef}
         className={`w-full h-full ${webglFallback ? 'hidden' : 'block'}`}
@@ -1450,7 +1438,7 @@ export const QuantumViewport3D: React.FC<QuantumViewport3DProps> = (props) => {
           {props.molecule.atoms.map((a) => (
             <div
               key={a.id}
-              className="absolute top-0 left-0 text-[10px] font-mono tracking-wide text-cyan-100/90 px-1.5 py-0.5 rounded bg-[#030509]/70 border border-cyan-500/25 whitespace-nowrap"
+              className="absolute top-0 left-0 text-[10px] font-mono tracking-wide text-cyan-100/90 px-1.5 py-0.5 rounded bg-black/75 border border-cyan-500/25 whitespace-nowrap"
               style={{ willChange: 'transform' }}
             >
               {a.id}
@@ -1470,7 +1458,7 @@ export const QuantumViewport3D: React.FC<QuantumViewport3DProps> = (props) => {
           <p className="text-xs font-mono text-amber-300 mb-3">
             2D Projection Mode — WebGL unavailable
           </p>
-          <svg viewBox="0 0 480 360" className="w-full max-w-lg rounded-lg border border-slate-800 bg-[#070B14]">
+          <svg viewBox="0 0 480 360" className="w-full max-w-lg rounded-lg border border-slate-800 bg-[#050505]">
             {props.molecule.bonds.map((b) => {
               const a1 = fallbackProjection.atoms.find((a) => a.id === b.sourceId);
               const a2 = fallbackProjection.atoms.find((a) => a.id === b.targetId);
@@ -1494,7 +1482,7 @@ export const QuantumViewport3D: React.FC<QuantumViewport3DProps> = (props) => {
                   cy={a.sy}
                   r={Math.max(12, ELEMENTS[a.element].covalentRadius * 24)}
                   fill={getAtomDisplayColor(a.element, props.atomColorScheme || 'cpk')}
-                  stroke={a.id === props.selectedAtomId ? '#22D3EE' : '#030509'}
+                  stroke={a.id === props.selectedAtomId ? '#22D3EE' : '#000000'}
                   strokeWidth={a.id === props.selectedAtomId ? 3 : 2}
                 />
                 <text

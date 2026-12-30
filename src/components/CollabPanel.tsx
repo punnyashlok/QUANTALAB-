@@ -79,7 +79,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
   return (
     <div className="space-y-4">
       {/* Connection bar */}
-      <div className="rounded-md bg-[#0B111E] border border-slate-800 p-3 space-y-2.5">
+      <div className="rounded-md bg-[#0A0A0A] border border-slate-800 p-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             {status === 'connected' ? (
@@ -109,7 +109,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
             onChange={(e) => setRoomInput(e.target.value.toUpperCase())}
             placeholder="ROOM-CODE"
             aria-label="Room code"
-            className="flex-1 min-w-0 rounded-md bg-[#101725] border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-sky-400"
+            className="flex-1 min-w-0 rounded-md bg-[#141414] border border-slate-700 px-2.5 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-sky-400"
           />
           <button
             type="submit"
@@ -122,7 +122,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
         <button
           type="button"
           onClick={onCopyInvite}
-          className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-[#101725] hover:bg-slate-800 px-3 py-1.5 text-xs text-slate-200 cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-[#141414] hover:bg-slate-800 px-3 py-1.5 text-xs text-slate-200 cursor-pointer"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
           {copied ? 'Invite Link Copied' : `Copy Room Link (${roomId})`}
@@ -141,7 +141,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
             onBlur={() => onUpdateName(nameInput)}
-            className="flex-1 min-w-0 rounded-md bg-[#0B111E] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400"
+            className="flex-1 min-w-0 rounded-md bg-[#0A0A0A] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400"
           />
           <button
             type="button"
@@ -159,7 +159,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
           <Users className="w-3.5 h-3.5 text-slate-400" />
           <span>Active Researchers ({participants.length || 1})</span>
         </div>
-        <div className="divide-y divide-slate-800/70 rounded-md border border-slate-800 bg-[#0B111E]">
+        <div className="divide-y divide-slate-800/70 rounded-md border border-slate-800 bg-[#0A0A0A]">
           {participants.length === 0 ? (
             <div className="px-3 py-2 text-xs text-slate-400 flex items-center justify-between">
               <span className="truncate">{identity.name} (you, local)</span>
@@ -199,7 +199,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
             value={noteInput}
             onChange={(e) => setNoteInput(e.target.value)}
             placeholder={selectedAtomId ? `Note about ${selectedAtomId}...` : 'Add structure note...'}
-            className="flex-1 min-w-0 rounded-md bg-[#0B111E] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400"
+            className="flex-1 min-w-0 rounded-md bg-[#0A0A0A] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400"
           />
           <button
             type="submit"
@@ -211,7 +211,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
         {annotations.length > 0 && (
           <div className="space-y-1.5 max-h-36 overflow-y-auto lab-scroll">
             {annotations.map((ann) => (
-              <div key={ann.id} className="rounded bg-[#0B111E] border border-slate-800 px-2.5 py-1.5 text-xs">
+              <div key={ann.id} className="rounded bg-[#0A0A0A] border border-slate-800 px-2.5 py-1.5 text-xs">
                 <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
                   <span className="truncate font-medium" style={{ color: ann.authorColor }}>
                     {ann.authorName}{ann.atomId ? ` · ${ann.atomId}` : ''}
@@ -235,7 +235,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
       {/* Live Room Chat */}
       <div className="space-y-1.5 pt-2 border-t border-slate-800/80">
         <span className="text-xs font-medium text-slate-300">Room Discussion</span>
-        <div className="rounded-md border border-slate-800 bg-[#0B111E] p-2.5 space-y-2 max-h-44 overflow-y-auto lab-scroll">
+        <div className="rounded-md border border-slate-800 bg-[#0A0A0A] p-2.5 space-y-2 max-h-44 overflow-y-auto lab-scroll">
           {messages.length === 0 ? (
             <p className="text-xs text-slate-500">
               No messages yet. Share the room link to collaborate with another researcher in real time.
@@ -262,7 +262,7 @@ export const CollabPanel: React.FC<CollabPanelProps> = ({
             onChange={(e) => setChatInput(e.target.value)}
             placeholder="Message room..."
             aria-label="Send message to room"
-            className="flex-1 min-w-0 rounded-md bg-[#0B111E] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400"
+            className="flex-1 min-w-0 rounded-md bg-[#0A0A0A] border border-slate-800 px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400"
           />
           <button
             type="submit"

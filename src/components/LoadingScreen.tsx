@@ -18,7 +18,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
       role="status"
       aria-live="polite"
       aria-label={`Loading QUANTUMVERSE: ${Math.round(clamped)}%`}
-      className={`fixed inset-0 z-50 bg-[#030509] text-slate-100 flex flex-col items-center justify-center select-none transition-opacity duration-500 ease-out ${
+      className={`fixed inset-0 z-50 bg-black text-slate-100 flex flex-col items-center justify-center select-none transition-opacity duration-500 ease-out ${
         fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
@@ -28,7 +28,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 48%, rgba(34, 211, 238, 0.085) 0%, rgba(99, 102, 241, 0.03) 34%, rgba(3, 5, 9, 0) 68%)',
+            'radial-gradient(circle at 50% 48%, rgba(34, 211, 238, 0.05) 0%, rgba(255, 255, 255, 0.015) 34%, rgba(0, 0, 0, 0) 68%)',
         }}
       />
 

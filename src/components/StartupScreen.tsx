@@ -104,9 +104,9 @@ export const StartupScreen: React.FC<StartupScreenProps> = ({ moleculeCount, onE
 
       // Soft optical horizon glow centered behind wordmark
       const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, rBase * 1.45);
-      glow.addColorStop(0, 'rgba(34, 211, 238, 0.11)');
-      glow.addColorStop(0.42, 'rgba(99, 102, 241, 0.05)');
-      glow.addColorStop(1, 'rgba(3, 5, 9, 0)');
+      glow.addColorStop(0, 'rgba(34, 211, 238, 0.06)');
+      glow.addColorStop(0.42, 'rgba(255, 255, 255, 0.015)');
+      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
@@ -161,7 +161,7 @@ export const StartupScreen: React.FC<StartupScreenProps> = ({ moleculeCount, onE
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#030509] text-slate-100 flex flex-col items-center justify-center overflow-hidden select-none">
+    <div className="fixed inset-0 z-50 bg-black text-slate-100 flex flex-col items-center justify-center overflow-hidden select-none">
       <canvas
         ref={canvasRef}
         aria-hidden="true"
@@ -241,7 +241,7 @@ export const StartupScreen: React.FC<StartupScreenProps> = ({ moleculeCount, onE
           type="button"
           onClick={onEnter}
           autoFocus
-          className="mt-10 group inline-flex items-center justify-center gap-2.5 rounded-full bg-cyan-400 hover:bg-cyan-300 active:scale-[0.98] text-slate-950 font-semibold text-sm px-9 py-3.5 min-h-[46px] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#030509] shadow-[0_0_36px_rgba(34,211,238,0.28)]"
+          className="mt-10 group inline-flex items-center justify-center gap-2.5 rounded-full bg-cyan-400 hover:bg-cyan-300 active:scale-[0.98] text-slate-950 font-semibold text-sm px-9 py-3.5 min-h-[46px] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-4 focus-visible:ring-offset-black shadow-[0_0_36px_rgba(34,211,238,0.28)]"
         >
           <span>Enter</span>
           <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />

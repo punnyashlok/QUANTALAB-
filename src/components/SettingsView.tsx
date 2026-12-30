@@ -56,7 +56,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* Rendering Quality */}
-      <section className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+      <section className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
         <div className="flex items-center gap-2">
           <Sliders className="w-4 h-4 text-sky-400" />
           <h2 className="text-sm font-semibold text-white">3D Viewport Quality &amp; Encoding</h2>
@@ -79,7 +79,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 className={`rounded-md border p-3 text-left cursor-pointer transition-colors ${
                   quality === opt.id
                     ? 'border-sky-400 bg-sky-500/10 text-white'
-                    : 'border-slate-800 bg-[#090E18] text-slate-300 hover:border-slate-600'
+                    : 'border-slate-800 bg-[#000000] text-slate-300 hover:border-slate-600'
                 }`}
               >
                 <div className="text-xs font-medium">{opt.label}</div>
@@ -106,7 +106,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 className={`rounded-md border p-3 text-left cursor-pointer transition-colors ${
                   atomColorScheme === opt.id
                     ? 'border-violet-400 bg-violet-500/10 text-white'
-                    : 'border-slate-800 bg-[#090E18] text-slate-300 hover:border-slate-600'
+                    : 'border-slate-800 bg-[#000000] text-slate-300 hover:border-slate-600'
                 }`}
               >
                 <div className="text-xs font-medium">{opt.label}</div>
@@ -130,7 +130,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               className={`rounded-md border px-3 py-2 text-xs font-medium cursor-pointer transition-colors ${
                 item.active
                   ? 'border-sky-400/60 bg-sky-500/15 text-sky-200'
-                  : 'border-slate-700 bg-[#090E18] text-slate-400 hover:text-slate-200'
+                  : 'border-slate-700 bg-[#000000] text-slate-400 hover:text-slate-200'
               }`}
             >
               {item.label}: {item.active ? 'On' : 'Off'}
@@ -140,7 +140,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       {/* Offline & IndexedDB Storage */}
-      <section className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+      <section className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <HardDrive className="w-4 h-4 text-emerald-400" />
@@ -160,7 +160,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
 
         <div className="grid grid-cols-3 gap-3 text-xs">
-          <div className="rounded bg-[#090E18] border border-slate-800 p-3">
+          <div className="rounded bg-[#000000] border border-slate-800 p-3">
             <div className="text-slate-400">Device Storage Used</div>
             <div className="text-lg font-mono font-semibold text-white tabular-nums mt-0.5">
               {storageInfo.usedKb} KB
@@ -169,14 +169,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               {storageInfo.quotaMb ? `Quota ~${storageInfo.quotaMb} MB` : 'Browser IndexedDB'}
             </div>
           </div>
-          <div className="rounded bg-[#090E18] border border-slate-800 p-3">
+          <div className="rounded bg-[#000000] border border-slate-800 p-3">
             <div className="text-slate-400">Saved Molecules</div>
             <div className="text-lg font-mono font-semibold text-sky-300 tabular-nums mt-0.5">
               {projectCount}
             </div>
             <div className="text-[11px] text-slate-500">Local projects store</div>
           </div>
-          <div className="rounded bg-[#090E18] border border-slate-800 p-3">
+          <div className="rounded bg-[#000000] border border-slate-800 p-3">
             <div className="text-slate-400">Calculation Audits</div>
             <div className="text-lg font-mono font-semibold text-violet-300 tabular-nums mt-0.5">
               {auditCount}
@@ -200,7 +200,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       {/* Honest Computational Scope */}
-      <section className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-2.5">
+      <section className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-2.5">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-sky-400" />
           <h2 className="text-sm font-semibold text-white">Local Engine Scope &amp; Scientific Limitations</h2>

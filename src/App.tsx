@@ -95,7 +95,7 @@ class LabErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-screen w-screen bg-[#030509] text-slate-100 flex flex-col items-center justify-center p-6 text-center gap-3">
+        <div className="h-screen w-screen bg-[#000000] text-slate-100 flex flex-col items-center justify-center p-6 text-center gap-3">
           <ShieldAlert className="w-7 h-7 text-cyan-400" />
           <h1 className="text-base font-medium">Display recovered</h1>
           <p className="text-xs text-slate-400 max-w-sm">{this.state.message}</p>
@@ -725,7 +725,7 @@ function QuantumVerseStudio() {
   }
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#030509] text-slate-100 select-none">
+    <div className="relative h-screen w-screen overflow-hidden bg-[#000000] text-slate-100 select-none">
       {appStage === 'loading' && (
         <LoadingScreen
           progress={loadProgress}
@@ -881,13 +881,13 @@ function QuantumVerseStudio() {
 
       {/* Subtle transient feedback whisper */}
       {toast && (
-        <div className="pointer-events-none fixed top-24 left-1/2 -translate-x-1/2 z-40 text-xs font-mono tracking-wide text-cyan-100/95 bg-[#050812]/80 border border-cyan-400/25 rounded-full px-4 py-1.5 backdrop-blur-md">
+        <div className="pointer-events-none fixed top-24 left-1/2 -translate-x-1/2 z-40 text-xs font-mono tracking-wide text-cyan-100/95 bg-[#000000]/80 border border-cyan-400/25 rounded-full px-4 py-1.5 backdrop-blur-md">
           {toast}
         </div>
       )}
 
       {/* Ultra-Minimal Floating Bottom Control Rail */}
-      <div className="fixed bottom-5 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 rounded-full border border-white/12 bg-[#070B16]/70 px-2 py-1.5 backdrop-blur-md shadow-2xl max-w-[95vw]">
+      <div className="fixed bottom-5 md:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1 rounded-full border border-white/12 bg-[#0A0A0A]/70 px-2 py-1.5 backdrop-blur-md shadow-2xl max-w-[95vw]">
         <button
           type="button"
           onClick={() => {
@@ -973,7 +973,7 @@ function QuantumVerseStudio() {
 
       {/* Sleek Floating Molecules Drawer (Closed by default) */}
       {drawer === 'molecules' && (
-        <aside className="fixed top-20 right-6 bottom-20 z-30 w-[min(320px,90vw)] rounded-2xl border border-white/12 bg-[#060A14]/92 backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+        <aside className="fixed top-20 right-6 bottom-20 z-30 w-[min(320px,90vw)] rounded-2xl border border-white/12 bg-[#050505]/92 backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
             <div className="flex items-baseline gap-2">
               <span className="text-xs font-semibold tracking-wide text-white">Molecules</span>
@@ -1143,7 +1143,7 @@ function QuantumVerseStudio() {
 
       {/* Sleek Floating Quantum State Drawer (Closed by default) */}
       {drawer === 'state' && (
-        <aside className="fixed top-20 right-6 bottom-20 z-30 w-[min(336px,90vw)] rounded-2xl border border-white/12 bg-[#060A14]/92 backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+        <aside className="fixed top-20 right-6 bottom-20 z-30 w-[min(336px,90vw)] rounded-2xl border border-white/12 bg-[#050505]/92 backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
           <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/10">
             <span className="text-xs font-semibold tracking-wide text-white">Quantum State</span>
             <button
@@ -1308,7 +1308,7 @@ function QuantumVerseStudio() {
       {/* On-Demand Minimalist Lab Modal (Keeps main 3D stage 100% pure) */}
       {labOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 md:p-8">
-          <div className="w-full max-w-5xl h-[86vh] rounded-2xl border border-white/12 bg-[#060A14] flex flex-col overflow-hidden shadow-2xl">
+          <div className="w-full max-w-5xl h-[86vh] rounded-2xl border border-white/12 bg-[#050505] flex flex-col overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10">
               <div className="flex items-center gap-1 overflow-x-auto lab-scroll">
                 {(

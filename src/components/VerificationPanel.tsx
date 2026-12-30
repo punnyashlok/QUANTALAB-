@@ -38,7 +38,7 @@ export const VerificationPanel: React.FC<VerificationPanelProps> = ({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-md bg-[#0B111E] border border-slate-800 p-3 space-y-2">
+      <div className="rounded-md bg-[#0A0A0A] border border-slate-800 p-3 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             {statusIcon}

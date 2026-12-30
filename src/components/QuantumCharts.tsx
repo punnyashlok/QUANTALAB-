@@ -34,7 +34,7 @@ export const EnergyLevelDiagram: React.FC<EnergyDiagramProps> = ({
   const yTo = yForN(targetState.n);
 
   return (
-    <div className="rounded-md bg-[#0B111E] border border-slate-800/90 p-3">
+    <div className="rounded-md bg-[#0A0A0A] border border-slate-800/90 p-3">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-medium text-slate-300">
           {mode === 'beginner' ? 'Energy Steps (click a step)' : `Energy Levels (Z = ${Z})`}
@@ -117,7 +117,7 @@ export const EnergyLevelDiagram: React.FC<EnergyDiagramProps> = ({
               width="76"
               height="18"
               rx="3"
-              fill="#090E18"
+              fill="#000000"
               stroke={tr.photonHex}
               strokeWidth="0.8"
             />
@@ -160,7 +160,7 @@ export const RadialDensityChart: React.FC<RadialChartProps> = ({ state }) => {
   }, [state.n, state.l, state.atomicNumber]);
 
   return (
-    <div className="rounded-md bg-[#0B111E] border border-slate-800/90 p-3">
+    <div className="rounded-md bg-[#0A0A0A] border border-slate-800/90 p-3">
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-xs font-medium text-slate-300">Radial Distribution r²|R(r)|²</span>
         <span className="text-[11px] font-mono text-slate-400 tabular-nums">{nodes} radial node{nodes === 1 ? '' : 's'}</span>
@@ -190,7 +190,7 @@ interface HmoChartProps {
 export const HmoEnergyLadder: React.FC<HmoChartProps> = ({ hmo }) => {
   if (!hmo.applicable) {
     return (
-      <div className="rounded-md bg-[#0B111E] border border-slate-800/90 p-3 text-xs text-slate-400 leading-relaxed">
+      <div className="rounded-md bg-[#0A0A0A] border border-slate-800/90 p-3 text-xs text-slate-400 leading-relaxed">
         {hmo.reason}
       </div>
     );
@@ -220,7 +220,7 @@ export const HmoEnergyLadder: React.FC<HmoChartProps> = ({ hmo }) => {
   }
 
   return (
-    <div className="rounded-md bg-[#0B111E] border border-slate-800/90 p-3">
+    <div className="rounded-md bg-[#0A0A0A] border border-slate-800/90 p-3">
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-xs font-medium text-slate-300">Hückel π-Orbital Spectrum</span>
         <span className="text-[11px] font-mono text-sky-300 tabular-nums">

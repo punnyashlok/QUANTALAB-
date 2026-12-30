@@ -64,22 +64,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* Real local metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4">
+        <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4">
           <div className="text-xs text-slate-400">Saved Local Projects</div>
           <div className="text-2xl font-mono font-semibold text-white tabular-nums mt-1">{savedProjects.length}</div>
           <div className="text-[11px] text-slate-500 mt-1">{CURATED_MOLECULES.length} curated offline</div>
         </div>
-        <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4">
+        <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4">
           <div className="text-xs text-slate-400">Audit Trail Calculations</div>
           <div className="text-2xl font-mono font-semibold text-sky-300 tabular-nums mt-1">{audits.length}</div>
           <div className="text-[11px] text-slate-500 mt-1">Stored in IndexedDB</div>
         </div>
-        <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4">
+        <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4">
           <div className="text-xs text-slate-400">Learning Progress</div>
           <div className="text-2xl font-mono font-semibold text-emerald-300 tabular-nums mt-1">{progress.completedLessons.length}/3</div>
           <div className="text-[11px] text-slate-500 mt-1">{quizDone}/4 concept checks passed</div>
         </div>
-        <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4">
+        <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4">
           <div className="text-xs text-slate-400">System &amp; Storage</div>
           <div className="text-2xl font-mono font-semibold text-slate-100 tabular-nums mt-1">{storageInfo.usedKb} <span className="text-xs text-slate-400 font-normal">KB</span></div>
           <div className="text-[11px] text-slate-500 mt-1">{isOnline ? 'Online' : 'Offline'} · {activeParticipants || 1} in room</div>
@@ -91,7 +91,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('beginner')}
-          className="text-left rounded-lg border border-slate-800 bg-[#0B111E] hover:border-sky-500/50 p-5 space-y-2 transition-colors cursor-pointer"
+          className="text-left rounded-lg border border-slate-800 bg-[#0A0A0A] hover:border-sky-500/50 p-5 space-y-2 transition-colors cursor-pointer"
         >
           <BookOpen className="w-5 h-5 text-sky-400" />
           <h2 className="text-base font-semibold text-white">Beginner Mode</h2>
@@ -102,7 +102,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('student')}
-          className="text-left rounded-lg border border-slate-800 bg-[#0B111E] hover:border-violet-500/50 p-5 space-y-2 transition-colors cursor-pointer"
+          className="text-left rounded-lg border border-slate-800 bg-[#0A0A0A] hover:border-violet-500/50 p-5 space-y-2 transition-colors cursor-pointer"
         >
           <Cpu className="w-5 h-5 text-violet-400" />
           <h2 className="text-base font-semibold text-white">Student Mode</h2>
@@ -113,7 +113,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('researcher')}
-          className="text-left rounded-lg border border-slate-800 bg-[#0B111E] hover:border-emerald-500/50 p-5 space-y-2 transition-colors cursor-pointer"
+          className="text-left rounded-lg border border-slate-800 bg-[#0A0A0A] hover:border-emerald-500/50 p-5 space-y-2 transition-colors cursor-pointer"
         >
           <FlaskConical className="w-5 h-5 text-emerald-400" />
           <h2 className="text-base font-semibold text-white">Researcher Mode</h2>
@@ -144,7 +144,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 onSelectMolecule(m);
                 onNavigate('explorer');
               }}
-              className="text-left rounded-md border border-slate-800 bg-[#0B111E] hover:border-slate-600 p-3 transition-colors cursor-pointer"
+              className="text-left rounded-md border border-slate-800 bg-[#0A0A0A] hover:border-slate-600 p-3 transition-colors cursor-pointer"
             >
               <div className="flex items-baseline justify-between gap-1">
                 <span className="text-sm font-medium text-white truncate">{m.name}</span>
@@ -161,7 +161,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('vision')}
-          className="flex items-center gap-3 rounded-md border border-slate-800 bg-[#0B111E] hover:bg-slate-800/60 p-3 text-left cursor-pointer"
+          className="flex items-center gap-3 rounded-md border border-slate-800 bg-[#0A0A0A] hover:bg-slate-800/60 p-3 text-left cursor-pointer"
         >
           <Layers className="w-4 h-4 text-sky-400 shrink-0" />
           <div className="min-w-0">
@@ -172,7 +172,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('verification')}
-          className="flex items-center gap-3 rounded-md border border-slate-800 bg-[#0B111E] hover:bg-slate-800/60 p-3 text-left cursor-pointer"
+          className="flex items-center gap-3 rounded-md border border-slate-800 bg-[#0A0A0A] hover:bg-slate-800/60 p-3 text-left cursor-pointer"
         >
           <HardDrive className="w-4 h-4 text-emerald-400 shrink-0" />
           <div className="min-w-0">
@@ -183,7 +183,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('collaborate')}
-          className="flex items-center gap-3 rounded-md border border-slate-800 bg-[#0B111E] hover:bg-slate-800/60 p-3 text-left cursor-pointer"
+          className="flex items-center gap-3 rounded-md border border-slate-800 bg-[#0A0A0A] hover:bg-slate-800/60 p-3 text-left cursor-pointer"
         >
           <Users className="w-4 h-4 text-violet-400 shrink-0" />
           <div className="min-w-0">

@@ -161,7 +161,7 @@ export const VisionControlPanel: React.FC<VisionControlPanelProps> = ({
       <video ref={videoRef} playsInline muted className="hidden" />
 
       {/* Annotated CV output viewport */}
-      <div className="relative rounded-md overflow-hidden border border-slate-800 bg-[#0B111E] aspect-[4/3] flex items-center justify-center">
+      <div className="relative rounded-md overflow-hidden border border-slate-800 bg-[#0A0A0A] aspect-[4/3] flex items-center justify-center">
         <canvas
           ref={overlayRef}
           className={`w-full h-full object-cover ${enabled ? 'block' : 'hidden'}`}
@@ -175,7 +175,7 @@ export const VisionControlPanel: React.FC<VisionControlPanelProps> = ({
           </div>
         )}
         {enabled && (
-          <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-mono bg-[#090E18]/85 border border-slate-700/70 rounded px-2 py-1 text-slate-200 tabular-nums">
+          <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-mono bg-[#000000]/85 border border-slate-700/70 rounded px-2 py-1 text-slate-200 tabular-nums">
             <span>{metrics.gesture}</span>
             <span className="text-slate-400">{metrics.fps} fps · {Math.round(metrics.energy * 100)}% energy</span>
           </div>
@@ -184,7 +184,7 @@ export const VisionControlPanel: React.FC<VisionControlPanelProps> = ({
 
       {/* Mode & controls */}
       <div className="space-y-2.5">
-        <div className="flex items-center gap-1 p-1 rounded-md bg-[#0B111E] border border-slate-800">
+        <div className="flex items-center gap-1 p-1 rounded-md bg-[#0A0A0A] border border-slate-800">
           <button
             type="button"
             onClick={() => setMode('motion')}

@@ -108,7 +108,7 @@ export const FormulaComposerDrawer: React.FC<FormulaComposerDrawerProps> = ({
   };
 
   return (
-    <aside className="fixed top-20 right-6 bottom-20 z-30 w-[min(368px,92vw)] rounded-2xl border border-white/12 bg-[#060A14]/92 backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+    <aside className="fixed top-20 right-6 bottom-20 z-30 w-[min(368px,92vw)] rounded-2xl border border-white/12 bg-[#050505]/92 backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <div className="flex items-baseline gap-2">
@@ -294,7 +294,7 @@ export const FormulaComposerDrawer: React.FC<FormulaComposerDrawerProps> = ({
       </div>
 
       {/* Footer summary + Build CTA */}
-      <div className="px-3.5 py-3 border-t border-white/10 space-y-2.5 bg-[#050812]/60">
+      <div className="px-3.5 py-3 border-t border-white/10 space-y-2.5 bg-[#000000]/60">
         <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
           <div className="flex items-center gap-1.5 text-white/80 min-w-0">
             <span className="text-cyan-300 font-semibold truncate">{previewFormula || 'No atoms'}</span>

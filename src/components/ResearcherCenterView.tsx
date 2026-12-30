@@ -70,7 +70,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
           </div>
 
           {/* Method Honesty Matrix */}
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-2">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
               <FlaskConical className="w-4 h-4 text-sky-400" />
               <span>Local Engine Capabilities &amp; Scope</span>
@@ -88,7 +88,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
                 <div className="font-medium text-emerald-300">Active Offline</div>
                 <div className="text-slate-300 mt-0.5">Jacobi Hückel π-MO &amp; UFF-inspired force-field relaxation</div>
               </div>
-              <div className="rounded border border-slate-700 bg-[#101725] p-2.5">
+              <div className="rounded border border-slate-700 bg-[#141414] p-2.5">
                 <div className="font-medium text-amber-300">External Python Required</div>
                 <div className="text-slate-400 mt-0.5">Large-basis DFT, CCSD(T), &amp; polyatomic PySCF/RDKit runs</div>
               </div>
@@ -97,7 +97,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
 
           {/* Live H2 STO-3G RHF Plot */}
           {scfCurve && minPoint && (
-            <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+            <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-white">H₂ Potential Energy Surface — RHF / STO-3G</span>
                 <span className="font-mono text-emerald-300 tabular-nums">
@@ -105,7 +105,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
                 </span>
               </div>
               <svg viewBox="0 0 560 200" className="w-full h-48">
-                <rect x="46" y="18" width="490" height="148" fill="#090E18" stroke="#334155" />
+                <rect x="46" y="18" width="490" height="148" fill="#000000" stroke="#334155" />
                 {(() => {
                   const eMin = Math.min(...scfCurve.map((p) => p.energyHartree));
                   const eMax = Math.max(...scfCurve.map((p) => p.energyHartree));
@@ -140,7 +140,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
           {/* Active Molecule HMO Analysis */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <HmoEnergyLadder hmo={hmo} />
-            <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-2">
+            <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-2">
               <h3 className="text-xs font-semibold text-slate-200">
                 Active π-Bond Orders — {molecule.name} ({molecule.formula})
               </h3>
@@ -160,7 +160,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
           </div>
 
           {/* Calculation Audit Trail */}
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-semibold text-white">Calculation Audit Trail ({audits.length})</h2>
               <div className="flex items-center gap-2">
@@ -227,7 +227,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-2">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-2">
             <div className="flex items-center justify-between text-sm">
               <span className="font-semibold text-white">Active System Status: {molecule.name}</span>
               <span className="font-mono text-xs text-emerald-300 tabular-nums">
@@ -253,7 +253,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
             </div>
           </div>
 
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
             <h2 className="text-sm font-semibold text-white">Verified Equation Library</h2>
             <div className="divide-y divide-slate-800/80">
               {VERIFIED_EQUATIONS.map((eq) => (
@@ -281,7 +281,7 @@ export const ResearcherCenterView: React.FC<ResearcherCenterViewProps> = ({
               Offline authoritative constants from {CONSTANTS_VERSION}.
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] overflow-x-auto">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="text-[11px] font-mono text-slate-400 border-b border-slate-800">
                 <tr>

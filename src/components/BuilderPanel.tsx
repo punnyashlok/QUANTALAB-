@@ -54,7 +54,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
       {/* Tool mode selector */}
       <div className="space-y-1.5">
         <span className="text-xs font-medium text-slate-300">Modeling Tool</span>
-        <div className="grid grid-cols-3 gap-1 p-1 rounded-md bg-[#0B111E] border border-slate-800">
+        <div className="grid grid-cols-3 gap-1 p-1 rounded-md bg-[#0A0A0A] border border-slate-800">
           <button
             type="button"
             onClick={() => onToolChange('select')}
@@ -108,7 +108,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
               className={`flex items-center gap-2 rounded-md border px-2 py-1.5 text-left transition-colors cursor-pointer ${
                 selectedElement === el.symbol
                   ? 'border-sky-400/70 bg-sky-500/10 text-white'
-                  : 'border-slate-800 bg-[#0B111E] text-slate-300 hover:border-slate-600'
+                  : 'border-slate-800 bg-[#0A0A0A] text-slate-300 hover:border-slate-600'
               }`}
             >
               <span
@@ -125,7 +125,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
       {/* Bond Order */}
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs text-slate-300">Bond Order</span>
-        <div className="flex items-center gap-1 p-1 rounded-md bg-[#0B111E] border border-slate-800">
+        <div className="flex items-center gap-1 p-1 rounded-md bg-[#0A0A0A] border border-slate-800">
           {([1, 2, 3] as const).map((ord) => (
             <button
               key={ord}
@@ -143,7 +143,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
 
       {/* Selected Atom Inspector */}
       {selectedAtom && (
-        <div className="rounded-md bg-[#0B111E] border border-slate-800 p-3 space-y-2.5">
+        <div className="rounded-md bg-[#0A0A0A] border border-slate-800 p-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Move3d className="w-3.5 h-3.5 text-sky-400" />
@@ -166,7 +166,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
           </div>
           <div className="grid grid-cols-3 gap-1.5">
             {(['x', 'y', 'z'] as const).map((axis) => (
-              <div key={axis} className="flex items-center justify-between rounded bg-[#101725] border border-slate-800 px-1.5 py-1">
+              <div key={axis} className="flex items-center justify-between rounded bg-[#141414] border border-slate-800 px-1.5 py-1">
                 <button
                   type="button"
                   onClick={() =>
@@ -224,7 +224,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
         <button
           type="button"
           onClick={onSaveLocal}
-          className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-[#0B111E] hover:bg-slate-800 px-2 py-1.5 text-xs text-slate-200 cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-700 bg-[#0A0A0A] hover:bg-slate-800 px-2 py-1.5 text-xs text-slate-200 cursor-pointer"
         >
           <Save className="w-3.5 h-3.5" />
           Save Project Offline (IndexedDB)
@@ -233,7 +233,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
           <button
             type="button"
             onClick={onExportXYZ}
-            className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-[#0B111E] hover:bg-slate-800 px-2 py-1.5 text-[11px] text-slate-200 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-[#0A0A0A] hover:bg-slate-800 px-2 py-1.5 text-[11px] text-slate-200 cursor-pointer"
           >
             <Download className="w-3 h-3" />
             XYZ
@@ -241,7 +241,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
           <button
             type="button"
             onClick={onExportJSON}
-            className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-[#0B111E] hover:bg-slate-800 px-2 py-1.5 text-[11px] text-slate-200 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-[#0A0A0A] hover:bg-slate-800 px-2 py-1.5 text-[11px] text-slate-200 cursor-pointer"
           >
             <Download className="w-3 h-3" />
             JSON
@@ -250,7 +250,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
             <button
               type="button"
               onClick={onExportPDB}
-              className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-[#0B111E] hover:bg-slate-800 px-2 py-1.5 text-[11px] text-slate-200 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-[#0A0A0A] hover:bg-slate-800 px-2 py-1.5 text-[11px] text-slate-200 cursor-pointer"
             >
               <Download className="w-3 h-3" />
               PDB
@@ -260,7 +260,7 @@ export const BuilderPanel: React.FC<BuilderPanelProps> = ({
             <button
               type="button"
               onClick={onExportMOL}
-              className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-[#0B111E] hover:bg-slate-800 px-2 py-1.5 text-[11px] text-slate-200 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-700 bg-[#0A0A0A] hover:bg-slate-800 px-2 py-1.5 text-[11px] text-slate-200 cursor-pointer"
             >
               <Download className="w-3 h-3" />
               MOL

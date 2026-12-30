@@ -47,7 +47,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
     const cx = c.width / 2;
     const cy = c.height / 2;
     const r = 62;
-    ctx.strokeStyle = '#0F172A';
+    ctx.strokeStyle = '#1A1A1A';
     ctx.lineWidth = 4;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -91,7 +91,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
     drawingRef.current = true;
     const ctx = c.getContext('2d')!;
     const p = getPos(e);
-    ctx.strokeStyle = '#0F172A';
+    ctx.strokeStyle = '#1A1A1A';
     ctx.lineWidth = 4;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -145,7 +145,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
     ov.width = extracted.width;
     ov.height = extracted.height;
     const ctx = ov.getContext('2d')!;
-    ctx.fillStyle = '#090E18';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, ov.width, ov.height);
 
     // Draw detected bond segments
@@ -210,7 +210,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded border border-slate-700 bg-[#0B111E] hover:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded border border-slate-700 bg-[#0A0A0A] hover:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-200 cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload Image
@@ -219,7 +219,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
             type="button"
             onClick={clearCanvas}
             aria-label="Clear sketch pad"
-            className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#0B111E] hover:bg-slate-800 p-1.5 text-slate-300 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#0A0A0A] hover:bg-slate-800 p-1.5 text-slate-300 cursor-pointer"
           >
             <Eraser className="w-3.5 h-3.5" />
           </button>
@@ -242,7 +242,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
         </div>
         <div className="space-y-1">
           <span className="text-[11px] font-mono text-slate-400">Detected Graph Overlay</span>
-          <div className="relative aspect-[4/3] rounded-md border border-slate-800 bg-[#090E18] overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-[4/3] rounded-md border border-slate-800 bg-[#000000] overflow-hidden flex items-center justify-center">
             <canvas ref={overlayRef} className={`w-full h-full object-contain ${result ? 'block' : 'hidden'}`} />
             {!result && (
               <div className="text-center px-4 text-xs text-slate-500 space-y-1">
@@ -255,7 +255,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
       </div>
 
       {/* Controls */}
-      <div className="flex flex-wrap items-center gap-3 rounded-md bg-[#0B111E] border border-slate-800 p-2.5">
+      <div className="flex flex-wrap items-center gap-3 rounded-md bg-[#0A0A0A] border border-slate-800 p-2.5">
         <div className="flex items-center gap-2 flex-1 min-w-[180px]">
           <span className="text-xs text-slate-400 whitespace-nowrap">Threshold</span>
           <input
@@ -291,7 +291,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
 
       {/* Verification & Manual Relabeling */}
       {result && (
-        <div className="rounded-md bg-[#0B111E] border border-slate-800 p-3 space-y-2.5">
+        <div className="rounded-md bg-[#0A0A0A] border border-slate-800 p-3 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-medium text-slate-200">
               {result.vertices.length} vertices · {result.segments.length} bonds detected
@@ -312,7 +312,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
               {result.vertices.map((v, i) => (
                 <div
                   key={v.id}
-                  className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#101725] px-1.5 py-0.5 text-[11px] font-mono"
+                  className="inline-flex items-center gap-1 rounded border border-slate-700 bg-[#141414] px-1.5 py-0.5 text-[11px] font-mono"
                 >
                   <span className="text-slate-400">#{i + 1}</span>
                   <select
@@ -322,7 +322,7 @@ export const DiagramExtractorPanel: React.FC<DiagramExtractorPanelProps> = ({
                     className="bg-transparent text-sky-300 focus:outline-none cursor-pointer"
                   >
                     {EDIT_ELEMENTS.map((el) => (
-                      <option key={el} value={el} className="bg-[#101725] text-slate-100">
+                      <option key={el} value={el} className="bg-[#141414] text-slate-100">
                         {el}
                       </option>
                     ))}

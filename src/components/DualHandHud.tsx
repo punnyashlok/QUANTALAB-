@@ -137,7 +137,7 @@ export const DualHandHud: React.FC<DualHandHudProps> = ({
       )}
 
       {/* Minimal corner camera preview with glowing skeleton overlay */}
-      <div className="fixed bottom-20 left-5 z-40 w-[228px] overflow-hidden rounded-xl border border-white/15 bg-[#050812]/90 shadow-2xl">
+      <div className="fixed bottom-20 left-5 z-40 w-[228px] overflow-hidden rounded-xl border border-white/15 bg-[#000000]/90 shadow-2xl">
         <div className="relative aspect-[4/3] w-full bg-black overflow-hidden">
           <video
             ref={videoRef}

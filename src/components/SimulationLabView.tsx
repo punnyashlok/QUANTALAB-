@@ -179,7 +179,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
       </div>
 
       {/* Simulation switcher */}
-      <div className="flex flex-wrap gap-1 p-1 rounded-lg bg-[#0B111E] border border-slate-800">
+      <div className="flex flex-wrap gap-1 p-1 rounded-lg bg-[#0A0A0A] border border-slate-800">
         {SIM_TABS.map((t) => (
           <button
             key={t.id}
@@ -197,13 +197,13 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
       {/* 1. Particle in a 1D Box */}
       {sim === 'pib' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-slate-200">Wavefunction ψ_n(x) &amp; Probability Density |ψ_n(x)|²</span>
               <span className="font-mono text-sky-300 tabular-nums">E_{pib.n} = {pib.energyEv.toFixed(4)} eV</span>
             </div>
             <svg viewBox="0 0 560 220" className="w-full h-56">
-              <rect x="34" y="24" width="492" height="162" fill="#090E18" stroke="#334155" />
+              <rect x="34" y="24" width="492" height="162" fill="#000000" stroke="#334155" />
               <line x1="34" y1="105" x2="526" y2="105" stroke="#1E293B" strokeDasharray="3 3" />
               <path
                 d={renderLinePath(pib.xs, pib.psi, 0, pib.lengthNm, -Math.sqrt(2 / pib.lengthNm) * 1.15, Math.sqrt(2 / pib.lengthNm) * 1.15, 560, 220)}
@@ -226,7 +226,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
               ψ_n(x) = √(2/L)·sin(nπx/L)  |  E_n = n²h² / (8m_e L²)  |  ∫|ψ|²dx = {pib.normCheck.toFixed(5)}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs"><span className="text-slate-400">Quantum Number (n)</span><span className="font-mono text-white">{pibN}</span></div>
               <input type="range" min={1} max={8} step={1} value={pibN} onChange={(e) => setPibN(Number(e.target.value))} className="lab-slider w-full" />
@@ -250,13 +250,13 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
       {/* 2. Quantum Harmonic Oscillator */}
       {sim === 'qho' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-slate-200">Hermite Eigenstate ψ_{qho.n}(ξ) inside Parabolic Potential V(x) = ½kx²</span>
               <span className="font-mono text-sky-300 tabular-nums">E_{qho.n} = {qho.energyEv.toFixed(4)} eV</span>
             </div>
             <svg viewBox="0 0 560 220" className="w-full h-56">
-              <rect x="34" y="24" width="492" height="162" fill="#090E18" stroke="#334155" />
+              <rect x="34" y="24" width="492" height="162" fill="#000000" stroke="#334155" />
               <path
                 d={renderLinePath(qho.xis, qho.potentialNorm, qho.xis[0], qho.xis[qho.xis.length - 1], 0, Math.max(10, qho.turningPointXi ** 2 * 1.4), 560, 220)}
                 fill="none"
@@ -284,7 +284,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
               E_v = (v + ½)ħω  |  ZPE = {qho.zpeEv.toFixed(4)} eV  |  σ_x·σ_p = {qho.uncertaintyProductHbar.toFixed(1)}ħ
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs"><span className="text-slate-400">Vibrational Level (v)</span><span className="font-mono text-white">{qhoN}</span></div>
               <input type="range" min={0} max={7} step={1} value={qhoN} onChange={(e) => setQhoN(Number(e.target.value))} className="lab-slider w-full" />
@@ -305,13 +305,13 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
       {/* 3. Quantum Tunneling */}
       {sim === 'tunneling' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-slate-200">1D Barrier Scattering ({tun.regime})</span>
               <span className="font-mono text-sky-300 tabular-nums">T = {(tun.transmission * 100).toFixed(2)}%</span>
             </div>
             <svg viewBox="0 0 560 220" className="w-full h-56">
-              <rect x="34" y="24" width="492" height="162" fill="#090E18" stroke="#334155" />
+              <rect x="34" y="24" width="492" height="162" fill="#000000" stroke="#334155" />
               {/* Barrier shade */}
               {(() => {
                 const xMin = tun.xs[0];
@@ -340,7 +340,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
               Exact T = [1 + V₀² sinh²(κa) / (4E(V₀−E))]⁻¹  |  R + T = {(tun.transmission + tun.reflection).toFixed(6)}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs"><span className="text-slate-400">Particle Energy (E)</span><span className="font-mono text-white tabular-nums">{tunE.toFixed(2)} eV</span></div>
               <input type="range" min={0.4} max={8.0} step={0.1} value={tunE} onChange={(e) => setTunE(Number(e.target.value))} className="lab-slider w-full" />
@@ -364,13 +364,13 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
       {/* 4. Double-Slit Interference */}
       {sim === 'double-slit' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-slate-200">Fraunhofer Double-Slit Pattern &amp; Single-Slit Envelope</span>
               <span className="font-mono text-slate-300 tabular-nums">Δy = {slit.fringeSpacingMm.toFixed(2)} mm (D=1 m)</span>
             </div>
             <svg viewBox="0 0 560 220" className="w-full h-56">
-              <rect x="34" y="24" width="492" height="162" fill="#090E18" stroke="#334155" />
+              <rect x="34" y="24" width="492" height="162" fill="#000000" stroke="#334155" />
               <path
                 d={renderLinePath(slit.positionsMm, slit.envelope, slit.positionsMm[0], slit.positionsMm[slit.positionsMm.length - 1], 0, 1.1, 560, 220)}
                 fill="none"
@@ -392,7 +392,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
               I(θ) = I₀ · cos²(πd sinθ / λ) · sinc²(πa sinθ / λ)
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs"><span className="text-slate-400">Wavelength (λ)</span><span className="font-mono text-white tabular-nums">{slitLam} nm</span></div>
               <input type="range" min={380} max={740} step={2} value={slitLam} onChange={(e) => setSlitLam(Number(e.target.value))} className="lab-slider w-full" />
@@ -412,13 +412,13 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
       {/* 5. Superposition */}
       {sim === 'superposition' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-slate-200">Coherent Superposition |c₁ψ₁ + c₂e^(−iφ)ψ₂|²</span>
               <span className="font-mono text-sky-300 tabular-nums">P_left={(sup.pLeft * 100).toFixed(1)}% · P_right={(sup.pRight * 100).toFixed(1)}%</span>
             </div>
             <svg viewBox="0 0 560 220" className="w-full h-56">
-              <rect x="34" y="24" width="492" height="162" fill="#090E18" stroke="#334155" />
+              <rect x="34" y="24" width="492" height="162" fill="#000000" stroke="#334155" />
               <line x1="280" y1="24" x2="280" y2="186" stroke="#334155" strokeDasharray="3 3" />
               <path d={renderLinePath(sup.xs, sup.pdf, 0, 1, 0, 3.8, 560, 220)} fill="none" stroke="#38BDF8" strokeWidth="2.5" />
             </svg>
@@ -426,7 +426,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
               Watch probability slosh back and forth solely due to the quantum interference cross-term 2c₁c₂ψ₁ψ₂cos(φ).
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs"><span className="text-slate-400">State Mix (θ)</span><span className="font-mono text-white tabular-nums">{supAngleDeg}°</span></div>
               <input type="range" min={0} max={90} step={1} value={supAngleDeg} onChange={(e) => setSupAngleDeg(Number(e.target.value))} className="lab-slider w-full" />
@@ -453,7 +453,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
         const emp1 = total > 0 ? measCounts[1] / total : 0;
         return (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+            <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
               <h3 className="text-sm font-medium text-slate-200">Born-Rule Projective Collapse Experiment</h3>
               <div className="space-y-3">
                 <div className="space-y-1">
@@ -461,7 +461,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
                     <span className="text-sky-300">Outcome |0⟩ · Measured {(emp0 * 100).toFixed(1)}% ({measCounts[0]})</span>
                     <span className="text-slate-400">Theory |α|² = {(measProb0 * 100).toFixed(1)}%</span>
                   </div>
-                  <div className="h-5 rounded bg-[#090E18] border border-slate-800 overflow-hidden relative">
+                  <div className="h-5 rounded bg-[#000000] border border-slate-800 overflow-hidden relative">
                     <div className="h-full bg-sky-500/80 transition-all duration-150" style={{ width: `${emp0 * 100}%` }} />
                     <div className="absolute top-0 bottom-0 w-0.5 bg-white/80" style={{ left: `${measProb0 * 100}%` }} />
                   </div>
@@ -471,7 +471,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
                     <span className="text-amber-300">Outcome |1⟩ · Measured {(emp1 * 100).toFixed(1)}% ({measCounts[1]})</span>
                     <span className="text-slate-400">Theory |β|² = {((1 - measProb0) * 100).toFixed(1)}%</span>
                   </div>
-                  <div className="h-5 rounded bg-[#090E18] border border-slate-800 overflow-hidden relative">
+                  <div className="h-5 rounded bg-[#000000] border border-slate-800 overflow-hidden relative">
                     <div className="h-full bg-amber-500/80 transition-all duration-150" style={{ width: `${emp1 * 100}%` }} />
                     <div className="absolute top-0 bottom-0 w-0.5 bg-white/80" style={{ left: `${(1 - measProb0) * 100}%` }} />
                   </div>
@@ -481,7 +481,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
                 Total shots: <span className="font-mono text-slate-200 tabular-nums">{total}</span>. White markers show exact Born-rule probabilities |α|² and |β|².
               </p>
             </div>
-            <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+            <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs"><span className="text-slate-400">P(|0⟩) = |α|²</span><span className="font-mono text-white tabular-nums">{measProb0.toFixed(2)}</span></div>
                 <input type="range" min={0.05} max={0.95} step={0.05} value={measProb0} onChange={(e) => { setMeasProb0(Number(e.target.value)); setMeasCounts([0, 0]); }} className="lab-slider w-full" />
@@ -505,22 +505,22 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
       {/* 7. Molecular Vibration */}
       {sim === 'vibration' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-4">
+          <div className="lg:col-span-2 rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-4">
             <h3 className="text-sm font-medium text-slate-200">Diatomic Harmonic Stretching Frequency (IR Reference)</h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="rounded bg-[#090E18] border border-slate-800 p-3">
+              <div className="rounded bg-[#000000] border border-slate-800 p-3">
                 <div className="text-[11px] text-slate-400">Wavenumber ν̃</div>
                 <div className="text-lg font-mono font-semibold text-sky-300 tabular-nums mt-0.5">{vib.wavenumberCm1.toFixed(0)} <span className="text-xs text-slate-500">cm⁻¹</span></div>
               </div>
-              <div className="rounded bg-[#090E18] border border-slate-800 p-3">
+              <div className="rounded bg-[#000000] border border-slate-800 p-3">
                 <div className="text-[11px] text-slate-400">Reduced Mass μ</div>
                 <div className="text-lg font-mono font-semibold text-slate-100 tabular-nums mt-0.5">{vib.reducedMassU.toFixed(3)} <span className="text-xs text-slate-500">u</span></div>
               </div>
-              <div className="rounded bg-[#090E18] border border-slate-800 p-3">
+              <div className="rounded bg-[#000000] border border-slate-800 p-3">
                 <div className="text-[11px] text-slate-400">IR Wavelength</div>
                 <div className="text-lg font-mono font-semibold text-amber-300 tabular-nums mt-0.5">{vib.irWavelengthUm.toFixed(2)} <span className="text-xs text-slate-500">μm</span></div>
               </div>
-              <div className="rounded bg-[#090E18] border border-slate-800 p-3">
+              <div className="rounded bg-[#000000] border border-slate-800 p-3">
                 <div className="text-[11px] text-slate-400">ZPE (½ħω)</div>
                 <div className="text-lg font-mono font-semibold text-emerald-300 tabular-nums mt-0.5">{vib.zpeEv.toFixed(3)} <span className="text-xs text-slate-500">eV</span></div>
               </div>
@@ -529,7 +529,7 @@ export const SimulationLabView: React.FC<SimulationLabViewProps> = ({ onLogAudit
               Preset references: C=O stretch ≈ 1850 N/m (1715 cm⁻¹) · O–H stretch ≈ 770 N/m (3650 cm⁻¹) · H–H stretch ≈ 575 N/m (4161 cm⁻¹).
             </p>
           </div>
-          <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+          <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
             <div className="flex gap-1.5">
               <button type="button" onClick={() => { setVibM1(12.011); setVibM2(15.999); setVibK(1850); }} className="flex-1 rounded bg-slate-800 py-1 text-[11px] text-slate-200 cursor-pointer">C=O</button>
               <button type="button" onClick={() => { setVibM1(15.999); setVibM2(1.008); setVibK(770); }} className="flex-1 rounded bg-slate-800 py-1 text-[11px] text-slate-200 cursor-pointer">O–H</button>

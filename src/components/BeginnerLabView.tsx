@@ -133,7 +133,7 @@ export const BeginnerLabView: React.FC<BeginnerLabViewProps> = ({
         ].map((card) => {
           const done = progress.completedLessons.includes(card.id);
           return (
-            <div key={card.id} className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 flex flex-col gap-3">
+            <div key={card.id} className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-white">{card.title}</h2>
                 {done && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
@@ -152,7 +152,7 @@ export const BeginnerLabView: React.FC<BeginnerLabViewProps> = ({
       </div>
 
       {/* Step 2: Interactive Periodic Table */}
-      <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+      <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-white">Interactive Periodic Table (Key Elements)</h2>
           <span className="text-xs font-mono text-slate-400">Click any element to inspect shells</span>
@@ -193,7 +193,7 @@ export const BeginnerLabView: React.FC<BeginnerLabViewProps> = ({
 
       {/* Step 3: Quiz & Glossary */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+        <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
           <h2 className="text-sm font-semibold text-white">Quick Concept Check</h2>
           <div className="space-y-3">
             {QUIZ_QUESTIONS.map((q) => {
@@ -213,7 +213,7 @@ export const BeginnerLabView: React.FC<BeginnerLabViewProps> = ({
                             ? idx === q.answerIdx
                               ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-200'
                               : 'border-rose-500/60 bg-rose-500/15 text-rose-200'
-                            : 'border-slate-800 bg-[#101725] text-slate-300 hover:border-slate-600'
+                            : 'border-slate-800 bg-[#141414] text-slate-300 hover:border-slate-600'
                         }`}
                       >
                         {opt}
@@ -231,7 +231,7 @@ export const BeginnerLabView: React.FC<BeginnerLabViewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-800 bg-[#0B111E] p-4 space-y-3">
+        <div className="rounded-lg border border-slate-800 bg-[#0A0A0A] p-4 space-y-3">
           <h2 className="text-sm font-semibold text-white">Plain-Language Glossary</h2>
           <div className="divide-y divide-slate-800/80">
             {GLOSSARY_TERMS.map((g) => (
