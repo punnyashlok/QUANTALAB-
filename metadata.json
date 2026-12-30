@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix QuantaLab",
+  "description": "Offline-capable 3D quantum physics and molecular simulation workbench with local computer vision control, built-in scientific verification, adaptive learning modes, and real-time collaborative research rooms.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
